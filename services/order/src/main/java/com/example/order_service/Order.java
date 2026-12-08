@@ -16,7 +16,7 @@ public class Order {
     private String userId;
 
     @Column(length = 2000)
-    private String items;   // simple text summary, e.g. "1:2,5:1"
+    private String items; 
 
     private String status;
 
