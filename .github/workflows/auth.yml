@@ -76,6 +76,14 @@ jobs:
           tags: |
             type=sha
             type=raw,value=latest
+      - name: Build image (not pushed yet)
+        uses: docker/build-push-action@v6
+        with:
+          context: services/auth
+          load: true
+          push: false
+          tags: scan-target:latest
+
       - name: Scan image with Trivy
         uses: aquasecurity/trivy-action@v0.28.0
         with:
@@ -83,7 +91,9 @@ jobs:
           severity: CRITICAL
           ignore-unfixed: true
           exit-code: "1"
-      - uses: docker/build-push-action@v6
+
+      - name: Push image
+        uses: docker/build-push-action@v6
         with:
           context: services/auth
           push: true
