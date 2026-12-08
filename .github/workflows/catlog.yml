@@ -30,7 +30,7 @@ jobs:
           POSTGRES_PASSWORD: secret
           POSTGRES_DB: catalogdb
         ports:
-          - 5433:5432
+          - 5432:5432
         options: >-
           --health-cmd "pg_isready -U postgres -d catalogdb"
           --health-interval 5s
