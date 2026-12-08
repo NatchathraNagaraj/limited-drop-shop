@@ -1,11 +1,15 @@
 name: auth-service
 
 on:
+  workflow_dispatch:
   push:
     branches: [master]
     paths:
       - "services/auth/**"
-
+      - ".github/workflows/auth.yml"
+  pull_request:
+    paths:
+      - "services/auth/**"
 jobs:
   test:
     runs-on: ubuntu-latest
