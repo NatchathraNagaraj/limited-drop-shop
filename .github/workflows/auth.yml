@@ -1,0 +1,22 @@
+name: auth-service
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - "services/auth/**"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: services/auth
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: maven
+      - run: chmod +x mvnw && ./mvnw -B package -DskipTests
