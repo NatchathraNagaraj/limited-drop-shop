@@ -127,4 +127,4 @@ Scaling check: catalog was scaled to 3 replicas (`kubectl scale deployment catal
 
 ## What I learned
 
-(Write 3 to 4 sentences in your own words: what surprised you, what broke, and how you debugged it. For example: the minikube/kind context mix-up, port mismatches in probes, or why the atomic update prevents overselling.)
+Building this taught me that most DevOps problems are configuration mismatches: a wrong port, the wrong cluster, or a name that doesn't match. I learned to read the last error line first and to change one thing at a time. The load test showed me that correctness under concurrency has to live in the database, not in application code.
